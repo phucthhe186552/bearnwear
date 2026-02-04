@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bear N' Wear - Custom Your Bear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #8B2434;
+            --dark-red: #5A1622;
+            --light-cream: #FFE8D6;
+            --white: #FFFFFF;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, 
+                #A13344 0%, #A13344 25%, 
+                #8B2434 25%, #8B2434 50%, 
+                #A13344 50%, #A13344 75%, 
+                #8B2434 75%, #8B2434 100%
+            );
+            background-size: 56.57px 56.57px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 40px;
+            flex-shrink: 0;
+        }
+
+        .nav-container {
+            background: var(--dark-red);
+            border: 3px solid var(--light-cream);
+            border-radius: 50px;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-item {
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--light-cream);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .nav-item.active {
+            background: var(--light-cream);
+            color: var(--dark-red);
+        }
+
+        .nav-logo {
+            font-family: 'Bangers', cursive;
+            font-size: 2rem;
+            color: white;
+            text-shadow: 3px 3px 0 var(--dark-red);
+            letter-spacing: 3px;
+            transform: rotate(-5deg);
+        }
+
+        /* Main Content */
+        .main-container {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 550px;
+            gap: 30px;
+            padding: 15px 50px;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        /* Bear Display */
+        .bear-display {
+            background: rgba(139, 36, 52, 0.4);
+            border-radius: 30px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.2);
+        }
+
+        .bear-stage {
+            background: var(--dark-red);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .bear-container {
+            position: relative;
+            width: 420px;
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Single composite image */
+        .bear-layer {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Wardrobe Panel */
+        .wardrobe-panel {
+            background: var(--dark-red);
+            border-radius: 30px;
+            padding: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-shrink: 0;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 40px;
+            background: rgba(255, 232, 214, 0.2);
+            color: var(--light-cream);
+            font-weight: 700;
+            font-size: 1rem;
+            font-style: italic;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .tab-btn.active {
+            background: var(--light-cream);
+            color: var(--dark-red);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Items Grid */
+        .items-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .tab-content {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .item-card {
+            background: rgba(255, 232, 214, 0.15);
+            border: 3px solid transparent;
+            border-radius: 20px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1.2;
+            position: relative;
+            overflow: hidden;
+            min-height: 150px;
+        }
+
+        .item-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .item-card:hover {
+            border-color: var(--light-cream);
+            transform: translateY(-5px);
+        }
+
+        .item-card:hover::before {
+            opacity: 1;
+        }
+
+        .item-card.active {
+            border-color: var(--light-cream);
+            background: rgba(255, 232, 214, 0.3);
+            box-shadow: 0 0 20px rgba(255, 232, 214, 0.4);
+        }
+
+        .item-card.active::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--light-cream);
+            color: var(--dark-red);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            z-index: 10;
+        }
+
+        .item-card img {
+            max-width: 100%;
+            max-height: 130px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+        }
+
+        .item-name {
+            color: var(--light-cream);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-shrink: 0;
+        }
+
+        .page-btn {
+            background: rgba(255, 232, 214, 0.2);
+            border: 2px solid var(--light-cream);
+            color: var(--light-cream);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn:hover {
+            background: var(--light-cream);
+            color: var(--dark-red);
+        }
+
+        .page-number {
+            background: rgba(255, 232, 214, 0.2);
+            color: var(--light-cream);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .page-number.active {
+            background: var(--light-cream);
+            color: var(--dark-red);
+            transform: scale(1.1);
+        }
+
+        /* Reset Button */
+        .reset-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--dark-red);
+            border: 3px solid var(--light-cream);
+            border-radius: 50px;
+            color: var(--light-cream);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-family: 'Poppins', sans-serif;
+            font-style: italic;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+
+        .reset-btn:hover {
+            background: var(--light-cream);
+            color: var(--dark-red);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 1400px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 15px 30px;
+            }
+            
+            .bear-container {
+                width: 350px;
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .bear-container {
+                width: 280px;
+                height: 320px;
+            }
+            
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-item">HOME</div>
+            <div class="nav-item active">CUSTOM</div>
+            <div class="nav-logo">BNW</div>
+            <div class="nav-item">ABOUT US</div>
+            <div class="nav-item">CARD</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Bear Display Area -->
+        <div class="bear-display">
+            <div class="bear-stage">
+                <div class="bear-container" id="bearContainer">
+                    <!-- Single composite image that changes based on selection -->
+                    <img src="outfit/Property 1=1, Gấu thường=Yes, áo đen=No, áo xanh=No, Áo đen quần yếm=No, Yếm=No, Áo xanh quần yếm=No.png" 
+                         alt="Bear" 
+                         class="bear-layer">
+                </div>
+            </div>
+        </div>
+
+        <!-- Wardrobe Selection Panel -->
+        <div class="wardrobe-panel">
+            <!-- Category Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="ao">ÁO</button>
+                <button class="tab-btn" data-tab="quan">QUẦN</button>
+                <button class="tab-btn" data-tab="phukien">PHỤ KIỆN</button>
+            </div>
+
+            <!-- Items Container -->
+            <div class="items-container">
+                <!-- Áo Tab -->
+                <div id="ao" class="tab-content active">
+                    <div id="aoGrid" class="items-grid"></div>
+                </div>
+
+                <!-- Quần Tab -->
+                <div id="quan" class="tab-content">
+                    <div id="quanGrid" class="items-grid"></div>
+                </div>
+
+                <!-- Phụ Kiện Tab -->
+                <div id="phukien" class="tab-content">
+                    <div id="phukienGrid" class="items-grid"></div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="page-btn" id="prevBtn">◀</button>
+                    <div class="page-number active">1</div>
+                    <div class="page-number">2</div>
+                    <div class="page-number">3</div>
+                    <div class="page-number">4</div>
+                    <button class="page-btn" id="nextBtn">▶</button>
+                </div>
+            </div>
+
+            <!-- Reset Button -->
+            <button class="reset-btn" onclick="resetOutfit()">🗑️ XÓA OUTFIT</button>
+        </div>
+    </div>
+
+    <script>
+        // Outfit Data with proper encoded file paths
+        const outfitData = {
+            ao: [
+                {
+                    id: 'ao-den',
+                    name: 'Áo Đen',
+                    thumbnail: 'outfit/Status=1, Áo=Yes, Quần=No, Phụ kiện=No.png',
+                    flag: 'áo đen'
+                },
+                {
+                    id: 'ao-xanh',
+                    name: 'Áo Xanh',
+                    thumbnail: 'outfit/Status=2, Áo=Yes, Quần=No, Phụ kiện=No.png',
+                    flag: 'áo xanh'
+                }
+            ],
+            quan: [
+                {
+                    id: 'quan-yem',
+                    name: 'Quần Yếm',
+                    thumbnail: 'outfit/Status=1, Áo=No, Quần=Yes, Phụ kiện=No.png',
+                    flag: 'Yếm'
+                }
+            ],
+            phukien: [
+                {
+                    id: 'kinh-boi',
+                    name: 'Kính Bơi',
+                    thumbnail: 'outfit/Status=1, Áo=No, Quần=No, Phụ kiện=Yes.png',
+                    propertyValue: 2  // Property 1=2 means glasses
+                },
+                {
+                    id: 'charm',
+                    name: 'Charm',
+                    thumbnail: 'outfit/Status=2, Áo=No, Quần=No, Phụ kiện=Yes.png',
+                    propertyValue: 3  // Property 1=3 means charm
+                }
+            ]
+        };
+
+        // Current selection state
+        let selectedOutfit = {
+            ao: null,
+            quan: null,
+            phukien: []
+        };
+
+        let currentTab = 'ao';
+
+        // Initialize
+        function init() {
+            renderItems('ao');
+            setupTabs();
+            setupPagination();
+        }
+
+        // Setup Tabs
+        function setupTabs() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    btn.classList.add('active');
+                    const tabName = btn.dataset.tab;
+                    currentTab = tabName;
+                    document.getElementById(tabName).classList.add('active');
+                    
+                    renderItems(tabName);
+                });
+            });
+        }
+
+        // Render Items
+        function renderItems(category) {
+            const grid = document.getElementById(category + 'Grid');
+            grid.innerHTML = '';
+            
+            const items = outfitData[category];
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                
+                // Check if selected
+                if (category === 'phukien') {
+                    if (selectedOutfit.phukien.includes(item.id)) {
+                        card.classList.add('active');
+                    }
+                } else {
+                    if (selectedOutfit[category] === item.id) {
+                        card.classList.add('active');
+                    }
+                }
+                
+                // Create image element
+                const img = document.createElement('img');
+                img.src = item.thumbnail;
+                img.alt = item.name;
+                img.onerror = function() {
+                    // If image fails to load, show placeholder
+                    this.style.display = 'none';
+                    card.querySelector('.item-name').style.fontSize = '1.1rem';
+                };
+                
+                card.appendChild(img);
+                
+                // Add name (can be hidden if you prefer image-only)
+                const nameDiv = document.createElement('div');
+                nameDiv.className = 'item-name';
+                nameDiv.textContent = item.name;
+                card.appendChild(nameDiv);
+                
+                card.addEventListener('click', () => {
+                    selectItem(category, item);
+                });
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Select Item
+        function selectItem(category, item) {
+            if (category === 'phukien') {
+                // Multiple selection for accessories
+                const index = selectedOutfit.phukien.indexOf(item.id);
+                if (index > -1) {
+                    selectedOutfit.phukien.splice(index, 1);
+                } else {
+                    selectedOutfit.phukien.push(item.id);
+                }
+            } else {
+                // Single selection for áo and quần
+                if (selectedOutfit[category] === item.id) {
+                    selectedOutfit[category] = null;
+                } else {
+                    selectedOutfit[category] = item.id;
+                }
+            }
+            
+            updateBearLayers();
+            renderItems(category);
+        }
+
+        // Update Bear Layers - COMPOSITE IMAGE SYSTEM
+        function updateBearLayers() {
+            const bearContainer = document.getElementById('bearContainer');
+            
+            // Determine which Property value to use based on accessories
+            let propertyValue = 1; // Default: no accessories
+            
+            if (selectedOutfit.phukien.length === 2) {
+                // Both accessories
+                propertyValue = 4;
+            } else if (selectedOutfit.phukien.includes('kinh-boi')) {
+                // Only glasses
+                propertyValue = 2;
+            } else if (selectedOutfit.phukien.includes('charm')) {
+                // Only charm
+                propertyValue = 3;
+            }
+            
+            // Determine clothing combination
+            let clothingState = '';
+            const aoFlag = selectedOutfit.ao ? outfitData.ao.find(a => a.id === selectedOutfit.ao)?.flag : null;
+            const quanFlag = selectedOutfit.quan ? outfitData.quan.find(q => q.id === selectedOutfit.quan)?.flag : null;
+            
+            if (!aoFlag && !quanFlag) {
+                // No clothes - just bear + accessories
+                clothingState = 'Gấu thường=Yes, áo đen=No, áo xanh=No, Áo đen quần yếm=No, Yếm=No, Áo xanh quần yếm=No';
+            } else if (aoFlag === 'áo đen' && !quanFlag) {
+                // Black shirt only
+                clothingState = 'Gấu thường=No, áo đen=Yes, áo xanh=No, Áo đen quần yếm=No, Yếm=No, Áo xanh quần yếm=No';
+            } else if (aoFlag === 'áo xanh' && !quanFlag) {
+                // Blue shirt only
+                clothingState = 'Gấu thường=No, áo đen=No, áo xanh=Yes, Áo đen quần yếm=No, Yếm=No, Áo xanh quần yếm=No';
+            } else if (!aoFlag && quanFlag === 'Yếm') {
+                // Pants only (with blue shirt underneath)
+                clothingState = 'Gấu thường=No, áo đen=No, áo xanh=Yes, Áo đen quần yếm=No, Yếm=Yes, Áo xanh quần yếm=No';
+            } else if (aoFlag === 'áo đen' && quanFlag === 'Yếm') {
+                // Black shirt + pants combo
+                clothingState = 'Gấu thường=No, áo đen=No, áo xanh=No, Áo đen quần yếm=Yes, Yếm=No, Áo xanh quần yếm=No';
+            } else if (aoFlag === 'áo xanh' && quanFlag === 'Yếm') {
+                // Blue shirt + pants combo
+                clothingState = 'Gấu thường=No, áo đen=No, áo xanh=No, Áo đen quần yếm=No, Yếm=No, Áo xanh quần yếm=Yes';
+            }
+            
+            // Construct the image path
+            const imagePath = `outfit/Property 1=${propertyValue}, ${clothingState}.png`;
+            
+            // Update the single composite image
+            bearContainer.innerHTML = `<img src="${imagePath}" alt="Bear" class="bear-layer">`;
+        }
+
+        // Reset Outfit
+        function resetOutfit() {
+            selectedOutfit = {
+                ao: null,
+                quan: null,
+                phukien: []
+            };
+            
+            updateBearLayers();
+            renderItems(currentTab);
+        }
+
+        // Setup Pagination
+        function setupPagination() {
+            const pageNumbers = document.querySelectorAll('.page-number');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            let currentPage = 1;
+            
+            pageNumbers.forEach((pageNum, index) => {
+                pageNum.addEventListener('click', () => {
+                    pageNumbers.forEach(p => p.classList.remove('active'));
+                    pageNum.classList.add('active');
+                    currentPage = index + 1;
+                });
+            });
+            
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    pageNumbers.forEach(p => p.classList.remove('active'));
+                    pageNumbers[currentPage - 1].classList.add('active');
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < 4) {
+                    currentPage++;
+                    pageNumbers.forEach(p => p.classList.remove('active'));
+                    pageNumbers[currentPage - 1].classList.add('active');
+                }
+            });
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
